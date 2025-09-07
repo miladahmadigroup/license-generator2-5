@@ -1,0 +1,779 @@
+/* استایل‌های مدیریت لایسنس تکنولومی */
+
+.technolomi-license-wrap {
+    max-width: 1200px;
+    margin: 0;
+}
+
+.technolomi-license-wrap .wp-heading-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.technolomi-license-wrap .wp-heading-inline .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+
+/* آمار کلی */
+.technolomi-stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.stat-box {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.stat-number {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-total .stat-number { color: #0073aa; }
+.stat-active .stat-number { color: #00a32a; }
+.stat-inactive .stat-number { color: #dba617; }
+.stat-expired .stat-number { color: #d63638; }
+
+/* شبکه لایسنس‌ها */
+.technolomi-licenses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.license-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.license-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.license-card-header {
+    padding: 20px 20px 15px;
+    border-bottom: 1px solid #f0f0f1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.license-card-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #1d2327;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.license-status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.license-card-body {
+    padding: 15px 20px;
+}
+
+.license-info p {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    color: #646970;
+}
+
+.license-info strong {
+    color: #1d2327;
+}
+
+.days-remaining {
+    color: #d63638;
+    font-weight: 600;
+}
+
+.license-card-footer {
+    padding: 15px 20px 20px;
+}
+
+.license-card-footer .button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+}
+
+/* وضعیت‌های مختلف کارت */
+.license-card.status-inactive {
+    border-left: 4px solid #72777c;
+}
+
+.license-card.status-pending {
+    border-left: 4px solid #dba617;
+}
+
+.license-card.status-invalid {
+    border-left: 4px solid #d63638;
+}
+
+.license-card.status-active {
+    border-left: 4px solid #00a32a;
+}
+
+.license-card.status-expired {
+    border-left: 4px solid #ff8c00;
+}
+
+.license-card.status-deactivated {
+    border-left: 4px solid #8c8f94;
+}
+
+/* حالت بدون لایسنس */
+.no-licenses {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #646970;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+}
+
+.no-licenses-icon .dashicons {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #c3c4c7;
+    margin-bottom: 20px;
+}
+
+.no-licenses h3 {
+    margin: 0 0 15px 0;
+    font-size: 24px;
+    color: #1d2327;
+}
+
+.no-licenses p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* صفحه مدیریت محصول */
+.license-management-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 1024px) {
+    .license-management-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* کارت وضعیت لایسنس */
+.license-status-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.status-header {
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.status-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.status-actions .button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    padding: 6px 12px;
+    height: auto;
+}
+
+.status-indicator-container {
+    padding: 30px 20px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.status-indicator .status-icon {
+    font-size: 24px;
+}
+
+.status-indicator.status-inactive {
+    background-color: #f6f7f7;
+    color: #72777c;
+    border: 2px solid #c3c4c7;
+}
+
+.status-indicator.status-pending {
+    background-color: #fff8e1;
+    color: #b8860b;
+    border: 2px solid #dba617;
+}
+
+.status-indicator.status-invalid {
+    background-color: #ffeaea;
+    color: #d63638;
+    border: 2px solid #d63638;
+}
+
+.status-indicator.status-active {
+    background-color: #edfaef;
+    color: #00a32a;
+    border: 2px solid #00a32a;
+}
+
+.status-indicator.status-expired {
+    background-color: #fff4e6;
+    color: #ff8c00;
+    border: 2px solid #ff8c00;
+}
+
+.status-indicator.status-deactivated {
+    background-color: #f6f7f7;
+    color: #8c8f94;
+    border: 2px solid #8c8f94;
+}
+
+/* جزئیات لایسنس */
+.license-details {
+    background: #f8f9fa;
+    border: 1px solid #e2e4e7;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #1d2327;
+    min-width: 120px;
+}
+
+.detail-value {
+    color: #646970;
+    flex: 1;
+    text-align: left;
+}
+
+.detail-value code {
+    background: #f1f1f1;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-family: Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 12px;
+}
+
+.license-key {
+    font-family: monospace;
+    letter-spacing: 1px;
+}
+
+.show-full-key {
+    margin-left: 10px;
+    font-size: 12px;
+    text-decoration: none;
+    color: #0073aa;
+}
+
+.show-full-key:hover {
+    text-decoration: underline;
+}
+
+.expired-warning {
+    color: #d63638;
+    font-weight: 600;
+    background: #ffeaea;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* کارت مدیریت لایسنس */
+.license-actions-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    height: fit-content;
+}
+
+.license-actions-card h2 {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.license-form .form-group {
+    margin-bottom: 20px;
+}
+
+.license-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.license-form input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.license-form input[type="text"]:focus {
+    border-color: #0073aa;
+    box-shadow: 0 0 0 1px #0073aa;
+    outline: none;
+}
+
+.license-form .description {
+    margin: 8px 0 0 0;
+    font-size: 13px;
+    color: #646970;
+    line-height: 1.5;
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-actions .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.form-actions .button-large {
+    font-size: 16px;
+    padding: 15px 25px;
+}
+
+.license-active-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.license-active-actions .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+}
+
+/* کارت اطلاعات محصول */
+.product-info-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.product-info-card h2 {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.product-details .detail-row {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.product-details .detail-row:last-child {
+    border-bottom: none;
+}
+
+/* کارت پشتیبانی */
+.support-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.support-card h2 {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    color: #1d2327;
+}
+
+.support-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.support-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #1d2327;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.support-link:hover {
+    background: #f0f0f1;
+    border-color: #8c8f94;
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.support-link .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.support-note {
+    padding: 15px;
+    background: #f0f6fc;
+    border: 1px solid #c3e4f7;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.support-note p {
+    margin: 0;
+    color: #0c4a6e;
+}
+
+/* راهنمای سریع */
+.technolomi-help-section {
+    margin-top: 40px;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.technolomi-help-section h2 {
+    margin: 0 0 25px 0;
+    font-size: 20px;
+    color: #1d2327;
+    text-align: center;
+}
+
+.help-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.help-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.help-item .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #0073aa;
+    margin-bottom: 15px;
+}
+
+.help-item h4 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    color: #1d2327;
+}
+
+.help-item p {
+    margin: 0;
+    font-size: 14px;
+    color: #646970;
+    line-height: 1.5;
+}
+
+/* اعلان‌ها */
+.notice-license {
+    border-left-width: 4px;
+    border-left-style: solid;
+    margin: 5px 15px 2px;
+    padding: 12px;
+}
+
+.notice-license.notice-warning {
+    border-left-color: #dba617;
+    background-color: #fff8e1;
+}
+
+.notice-license.notice-error {
+    border-left-color: #d63638;
+    background-color: #ffeaea;
+}
+
+.notice-license.notice-success {
+    border-left-color: #00a32a;
+    background-color: #edfaef;
+}
+
+.license-dashboard-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.license-dashboard-notice p {
+    margin: 0;
+    flex: 1;
+}
+
+/* حالت‌های responsive */
+@media (max-width: 768px) {
+    .technolomi-stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .technolomi-licenses-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .detail-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .detail-label {
+        min-width: auto;
+        margin-bottom: 5px;
+    }
+    
+    .support-links {
+        grid-template-columns: 1fr;
+    }
+    
+    .help-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .status-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .status-actions {
+        align-self: stretch;
+    }
+    
+    .status-actions .button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .technolomi-stats-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        gap: 8px;
+    }
+    
+    .license-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .license-status-badge {
+        align-self: flex-start;
+    }
+}
+
+/* انیمیشن‌ها */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.license-card,
+.stat-box,
+.license-status-card,
+.license-actions-card,
+.product-info-card,
+.support-card {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* حالت loading */
+.button.loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.button.loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* تیره‌ کردن برای حالت dark mode */
+@media (prefers-color-scheme: dark) {
+    .technolomi-license-wrap {
+        color: #f0f0f0;
+    }
+    
+    .license-card,
+    .license-status-card,
+    .license-actions-card,
+    .product-info-card,
+    .support-card,
+    .technolomi-help-section {
+        background: #1e1e1e;
+        border-color: #3c434a;
+        color: #f0f0f0;
+    }
+    
+    .license-details {
+        background: #2c2c2c;
+        border-color: #3c434a;
+    }
+    
+    .support-link {
+        background: #2c2c2c;
+        border-color: #3c434a;
+        color: #f0f0f0;
+    }
+    
+    .support-link:hover {
+        background: #3c434a;
+        border-color: #50575e;
+    }
+}
